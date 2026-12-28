@@ -1,7 +1,7 @@
 extends Node3D
 
-const PLAYER = preload("res://scripts/player.gd")
-const JOY = preload("res://scripts/joystick.gd")
+const PLAYER = preload("res://player.gd")
+const JOY = preload("res://joystick.gd")
 
 var player: CharacterBody3D
 var ui: CanvasLayer
