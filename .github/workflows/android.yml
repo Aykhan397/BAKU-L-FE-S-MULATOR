@@ -1,0 +1,27 @@
+name: Build Godot Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-mono: false
+          include-templates: true
+      - name: Export APK
+        run: |
+          mkdir -p build/android
+          godot --headless --export-debug "Android" build/android/baku-life-simulator.apk
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: baku-life-simulator-apk
+          path: build/android/baku-life-simulator.apk
